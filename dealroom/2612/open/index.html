@@ -77,13 +77,14 @@ footer{margin-top:28px;font-size:13px;color:var(--mute);text-align:center}
   </section>
 
   <form id="f" class="sec" novalidate>
-    <h2><b>2</b>報名與三個問題</h2>
+    <h2><b>2</b>先登入</h2><p class="note" style="margin:-4px 0 10px">報名一律先登入，我們才知道是哪一位、從哪個夥伴來。</p>
     <div class="gl" id="gl">
       <p>用 Google 登入，之後換裝置也能改；不想登入，直接往下填也可以。</p>
       <div id="gbtn"></div>
     </div>
     <p class="note" id="gwho" hidden></p>
 
+    <p class="note" style="margin-top:14px">沒有 Google 帳號，或在 LINE 裡打開，就填下面三格登入。</p>
     <label class="f" for="name">姓名</label>
     <input type="text" id="name" name="name" autocomplete="name" required>
     <label class="f" for="ct">公司與職稱</label>
@@ -92,6 +93,9 @@ footer{margin-top:28px;font-size:13px;color:var(--mute);text-align:center}
       <label class="f" for="email">Email<small>確認與行前通知寄到這裡</small></label>
       <input type="email" id="email" name="email" autocomplete="email" required>
     </div>
+    <button class="btn" type="button" id="go2">用 Email 登入，下一步</button>
+    <div id="step2" hidden>
+    <h2 style="margin-top:26px"><b>3</b>三個問題</h2>
 
     <label class="f">你的身分</label>
     <div class="opts" id="role">
@@ -138,6 +142,7 @@ footer{margin-top:28px;font-size:13px;color:var(--mute);text-align:center}
     <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off">
     <label class="cons"><input type="checkbox" id="ok">我同意一春資本只把這些資料用在這場活動的報名確認與聯繫。</label>
     <button class="btn" type="submit">送出報名</button>
+    </div>
     <p class="err" id="err" hidden></p>
   </form>
 
@@ -158,11 +163,13 @@ try{sess=sessionStorage.getItem(SK)}catch(e){}
 var PM={ntutec:'台大創創中心 NTUTEC',tacc:'TAcc+',iaps:'陽明交大 IAPS 加速器',aama:'AAMA 台北搖籃計畫',starfab:'StarFab',innopad:'INNOPAD 臺北新創旗艦基地',member:'一春成員介紹',luma:'Luma',miso:'MISO'};
 var via=(q.get('via')||q.get('p')||'link').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,20)||'link';
 var pv=PM[(q.get('p')||'').toLowerCase()]||PM[via];if(pv)document.getElementById('partner').value=pv;
-function showWho(u){if(!u)return;var w=document.getElementById('gwho');w.hidden=false;w.innerHTML='已用 Google 登入：<span class="who"></span>';w.querySelector('.who').textContent=(u.name||'')+'（'+(u.email||'')+'）';document.getElementById('mailbox').hidden=true;if(u.name&&!f.name.value)f.name.value=u.name;document.getElementById('gl').hidden=true}
+function showWho(u){if(!u)return;setTimeout(function(){if(f.ct.value.trim()&&f.name.value.trim())step2();else document.getElementById('go2').textContent='填好姓名與公司職稱，下一步'},0);var w=document.getElementById('gwho');w.hidden=false;w.innerHTML='已用 Google 登入：<span class="who"></span>';w.querySelector('.who').textContent=(u.name||'')+'（'+(u.email||'')+'）';document.getElementById('mailbox').hidden=true;if(u.name&&!f.name.value)f.name.value=u.name;document.getElementById('gl').hidden=true}
 window.onCred=function(r){fetch(WK+'/auth/google',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({credential:r.credential})}).then(function(x){return x.json()}).then(function(j){if(j&&j.ok&&j.s){sess=j.s;try{sessionStorage.setItem(SK,j.s);sessionStorage.setItem(SK+'_u',JSON.stringify(j.user))}catch(e){}showWho(j.user);if(j.known&&j.known.company_title&&!f.ct.value)f.ct.value=j.known.company_title}else{er.textContent='Google 登入沒有成功，直接填下面的表也可以。';er.hidden=false}})};
 try{var su=sessionStorage.getItem(SK+'_u');if(sess&&su)showWho(JSON.parse(su))}catch(e){}
 var INAPP=/Line\/|FBAN|FBAV|Instagram/i.test(navigator.userAgent);
 if(INAPP){document.getElementById('gl').querySelector('p').textContent='在 LINE 裡打開時 Google 登入不能用，直接往下填就好。'}else{var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=function(){try{google.accounts.id.initialize({client_id:CID,callback:window.onCred,ux_mode:'popup'});google.accounts.id.renderButton(document.getElementById('gbtn'),{theme:'outline',size:'large',shape:'pill',text:'signin_with',width:240,locale:'zh-TW'})}catch(e){}};document.head.appendChild(s)}
+function step2(){document.getElementById('go2').hidden=true;var s2=document.getElementById('step2');s2.hidden=false;s2.scrollIntoView({behavior:'smooth',block:'start'})}
+document.getElementById('go2').addEventListener('click',function(){er.hidden=true;var v=function(id){return String(document.getElementById(id).value||'').trim()};if(!v('name')){er.textContent='請填姓名。';er.hidden=false;return}if(!v('ct')){er.textContent='請填公司與職稱，我們才知道你是誰。';er.hidden=false;return}if(!sess&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))){er.textContent='Email 格式看起來不對。';er.hidden=false;return}step2()});
 var rv=function(n){var x=f.querySelector('input[name="'+n+'"]:checked');return x?x.value:''};
 f.addEventListener('submit',function(e){e.preventDefault();er.hidden=true;
  var v=function(id){return String(document.getElementById(id).value||'').trim()};
