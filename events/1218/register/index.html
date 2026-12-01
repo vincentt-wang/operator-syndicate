@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant" id="top">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow">
 <title>報名｜一春資本季度活動 12/18</title>
 <meta name="description" content="一春資本季度活動 2026/12/18 在 INNOPAD：外商業務主管與出海新創分享，最後分組圓桌。免費，報名審核制。">
 <meta property="og:title" content="一春資本季度活動 12/18｜把產品賣進大企業，把公司帶出海">
@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#060B16">
 <link rel="canonical" href="https://evoscalecapital.com/events/1218/register/">
 <link rel="icon" href="/favicon.svg">
+
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <script>(function(d){d.className+=' js';function off(){d.className=d.className.replace(/(^|\s)js(?=\s|$)/g,'')}window.addEventListener('error',function(e){if(!window.__evReady&&!(e&&e.target&&e.target!==window))off()});setTimeout(function(){if(!window.__evReady)off()},3000)})(document.documentElement)</script>
@@ -376,6 +377,11 @@ input[type=text]:focus,input[type=email]:focus,textarea:focus{outline:none;borde
  .grp .spk-av{grid-row:1/3;width:80px;height:80px;padding:3px}.grp .spk-av img{width:74px;height:74px}.grp .hbody{align-self:end}.grp .spk h3{margin-top:0}.grp .spk .co{margin-bottom:0}
  .grp .spk-li{grid-column:2;justify-self:start;align-self:start;margin:2px 0 0 -14px}
 }
+/* 12/1 晚：兩場 Panel 並排各兩張，主持人與主辦團隊整列三張 */
+.grps{grid-template-columns:1fr 1fr!important}
+.grp-c{grid-template-columns:repeat(2,1fr)}
+.grp.org{grid-column:1/-1}.grp.org .grp-c{grid-template-columns:repeat(3,1fr)}
+@media (max-width:760px){.grps{grid-template-columns:1fr!important}.grp-c,.grp.org .grp-c{grid-template-columns:1fr}}
 </style>
 </head>
 <body><div class="bgfx" aria-hidden="true"><div class="grid"></div><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
@@ -387,7 +393,7 @@ input[type=text]:focus,input[type=email]:focus,textarea:focus{outline:none;borde
   <div class="lab">REGISTER · 2026.12.18</div>
   <h1 class="rh"><span data-zh="報名 &lt;em&gt;12/18 季度活動&lt;/em&gt;" data-en="Register for &lt;em&gt;Dec 18&lt;/em&gt;">報名 <em>12/18 季度活動</em></span></h1>
   <div class="chips"><span>2026.12.18 FRI</span><span data-zh="17:30 入場 · 18:00 開始" data-en="Doors 17:30 · Starts 18:00">17:30 入場 · 18:00 開始</span><a class="chipa" href="https://www.google.com/maps/search/?api=1&query=INNOPAD%20%E8%87%BA%E5%8C%97%E6%96%B0%E5%89%B5%E6%97%97%E8%89%A6%E5%9F%BA%E5%9C%B0%20%E5%8D%97%E6%B8%AF" target="_blank" rel="noopener"><span data-zh="INNOPAD 臺北新創旗艦基地 ↗" data-en="INNOPAD, Taipei ↗">INNOPAD 臺北新創旗艦基地 ↗</span></a></div>
-  <p class="note"><span data-zh="報名採審核制。錄取的話，會寄信通知。" data-en="Registration is reviewed. If you are accepted, we will email you.">報名採審核制。錄取的話，會寄信通知。</span></p>
+  <p class="note"><span data-zh="報名採審核制，核准後會寄核准通知。" data-en="Registration is reviewed. Once approved, you will get an approval email.">報名採審核制，核准後會寄核准通知。</span></p>
   <div class="regbox">
     <form id="f" class="glass form" novalidate>
       <div class="prog"><span class="on" id="pg1"><span data-zh="1／2 基本資料" data-en="1/2 Your details">1／2 基本資料</span></span><span id="pg2"><span data-zh="2／2 幾個選項" data-en="2/2 A few choices">2／2 幾個選項</span></span></div>
@@ -417,7 +423,7 @@ input[type=text]:focus,input[type=email]:focus,textarea:focus{outline:none;borde
         </fieldset>
         <label class="f" for="talk"><span data-zh="還有想特別說的嗎？" data-en="Anything else you want us to know?">還有想特別說的嗎？</span><small data-zh="選填" data-en="Optional">選填</small></label><textarea id="talk" maxlength="180" data-zh-ph="例：想在圓桌問導師的具體問題" data-en-ph="e.g. a specific question for your roundtable mentor" placeholder="例：想在圓桌問導師的具體問題"></textarea>
         <input class="hp" type="text" id="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="cons"><input type="checkbox" id="ok"><span><span data-zh="一春資本 EvoScale Capital（一春天使有限公司）蒐集你的姓名、公司職稱、Email 與報名回答，用於本場活動的報名審核、聯繫與分桌。資料由一春團隊使用，並提供分桌資訊給當場導師；經境外雲端服務處理，保存到活動結束後六個月。你可以寫信到 boice@evoscalecapital.com 查詢、更正或要求刪除；不提供的話，我們無法受理這次報名。" data-en="EvoScale Capital (一春天使有限公司) collects your name, company and title, email and answers to review registrations, contact you and assign tables for this event. The data is used by the EvoScale team and shared with table mentors for seating. It is processed on cloud services outside Taiwan and kept for six months after the event. To access, correct or delete it, write to boice@evoscalecapital.com. Without it we cannot process your registration.">一春資本 EvoScale Capital（一春天使有限公司）蒐集你的姓名、公司職稱、Email 與報名回答，用於本場活動的報名審核、聯繫與分桌。資料由一春團隊使用，並提供分桌資訊給當場導師；經境外雲端服務處理，保存到活動結束後六個月。你可以寫信到 boice@evoscalecapital.com 查詢、更正或要求刪除；不提供的話，我們無法受理這次報名。</span></span></label>
+        <label class="cons"><input type="checkbox" id="ok"><span><span data-zh="一春資本 EvoScale Capital（一春天使有限公司）蒐集你的姓名、公司職稱、Email 與報名回答，用於本場活動的報名審核、聯繫與現場安排。資料由一春團隊使用，並提供給當場導師參考；經境外雲端服務處理，保存到活動結束後六個月。你可以寫信到 boice@evoscalecapital.com 查詢、更正或要求刪除；不提供的話，我們無法受理這次報名。" data-en="EvoScale Capital (一春天使有限公司) collects your name, company and title, email and answers to review registrations, contact you and organize this event. The data is used by the EvoScale team and shared with the mentors on the day. It is processed on cloud services outside Taiwan and kept for six months after the event. To access, correct or delete it, write to boice@evoscalecapital.com. Without it we cannot process your registration.">一春資本 EvoScale Capital（一春天使有限公司）蒐集你的姓名、公司職稱、Email 與報名回答，用於本場活動的報名審核、聯繫與現場安排。資料由一春團隊使用，並提供給當場導師參考；經境外雲端服務處理，保存到活動結束後六個月。你可以寫信到 boice@evoscalecapital.com 查詢、更正或要求刪除；不提供的話，我們無法受理這次報名。</span></span></label>
         <button class="btn wide" type="submit" id="send"><span data-zh="送出報名" data-en="Submit registration">送出報名</span></button>
       </div>
       <p class="err" id="err" role="alert" hidden></p>
