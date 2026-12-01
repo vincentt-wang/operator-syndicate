@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant" id="top">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>一春資本季度活動 12/18｜把產品賣進大企業，把公司帶出海</title>
 <meta name="description" content="一春資本季度活動 2026/12/18 在 INNOPAD：Salesforce、Palo Alto Networks 高管與出海創辦人分享，最後分組圓桌。免費，報名審核制。">
 <meta property="og:title" content="一春資本季度活動 12/18｜把產品賣進大企業，把公司帶出海">
@@ -135,6 +135,7 @@ footer{position:relative;z-index:1;padding:40px 0 56px;color:var(--mute);font-si
     <form id="f" class="glass form" novalidate>
       <div class="prog"><span class="on" id="pg1"><span data-zh="1／2 登入" data-en="1/2 Log in">1／2 登入</span></span><span id="pg2"><span data-zh="2／2 回答問題" data-en="2/2 Questions">2／2 回答問題</span></span></div>
       <div id="refline" class="refline" hidden></div>
+      <p class="hint" id="behalf" hidden><span data-zh="夥伴也可以直接幫新創報名：姓名、公司職稱、Email 都填新創的，確認信會寄給新創，推薦人填你自己。幫別人填時不要用 Google 登入。" data-en="Partners can register a startup directly: enter the startup founder&#x27;s name, company, title and email, so the confirmation goes to them, and put your own name as the referrer. Skip Google login when filling for someone else.">夥伴也可以直接幫新創報名：姓名、公司職稱、Email 都填新創的，確認信會寄給新創，推薦人填你自己。幫別人填時不要用 Google 登入。</span></p>
       <div id="s1">
         <div class="gl" id="gl"><p><span data-zh="用 Google 登入，之後換裝置也能改；不想登入，填下面三格也可以。" data-en="Log in with Google to edit later from any device, or fill in the three fields below.">用 Google 登入，之後換裝置也能改；不想登入，填下面三格也可以。</span></p><div id="gbtn"></div></div>
         <p class="hint" id="glinapp" hidden><span data-zh="在 LINE 或 Facebook 裡打開時 Google 登入不能用，請填下面三格。" data-en="Google login does not work inside LINE or Facebook. Please fill in the three fields below.">在 LINE 或 Facebook 裡打開時 Google 登入不能用，請填下面三格。</span></p>
@@ -207,7 +208,7 @@ if(!PARTNERS[code]){var saved=ls(RK);if(saved&&PARTNERS[saved])code=saved;else c
 var track=PARTNERS[code]?'p':'g',pub=['luma','miso','social'].indexOf(src)>=0?src:'web';
 var PUBN={web:'一般報名',luma:'一般報名（Luma）',miso:'一般報名（MISO）',social:'一般報名（社群）'};
 function pName(){return PARTNERS[code][lang==='en'?1:0]}
-function paintRef(){if(track!=='p')return;$('refbadge').hidden=false;$('refbadge').textContent=L('by').replace('%s',pName());$('refline').hidden=false;$('refline').textContent=L('bylock').replace('%s',pName())}
+function paintRef(){if(track!=='p')return;$('refbadge').hidden=false;$('refbadge').textContent=L('by').replace('%s',pName());$('refline').hidden=false;$('behalf').hidden=false;$('refline').textContent=L('bylock').replace('%s',pName())}
 $('q5p').hidden=track!=='p';$('q5g').hidden=track==='p';
 
 /* 登入：Google 或三格 */
