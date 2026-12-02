@@ -530,7 +530,7 @@ $('f').addEventListener('submit',function(e){e.preventDefault();clr();
  var mf=picks('meetF'),mi=picks('meetI'),meet=[mf.length?'F: '+mf.join('、'):'',mi.length?'I: '+mi.join('、'):''].filter(Boolean).join('｜')||'－';
  var rec=track==='p'?(v('refby')?'推薦人：'+v('refby'):'－'):(v('url')?'網址：'+v('url'):'－');
  var body={name:v('name'),company_title:v('ct'),email:v('email'),role:r,partner:track==='p'?PARTNERS[code][0]:PUBN[pub],via:track==='p'?'p-'+code:'pub-'+pub,
-  q:{stuck:stuck,talk:talk,meet:meet,rec:rec},lang:lang,_honey:$('_honey').value};
+  q:{stuck:stuck,talk:talk,meet:meet,rec:rec,ask:v('ask')||'－'},lang:lang,_honey:$('_honey').value};
  var hd={'Content-Type':'text/plain'};if(sess)hd['X-Session']=sess;
  fetch(WK+'/open',{method:'POST',headers:hd,body:JSON.stringify(body)}).then(function(x){return x.json()}).then(function(j){b.disabled=false;
   if(!(j&&j.ok))return bad('fail');if(track==='p')ls(RK,code);
