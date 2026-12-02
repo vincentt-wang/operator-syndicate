@@ -511,6 +511,8 @@ var picks=function(box){return [].map.call($(box).querySelectorAll('input:checke
 function isSt(){var r=rv('role');return r===''||r==='創辦人'||r==='團隊成員'}
 function goalBox(){return isSt()?'goalS':'goalN'}
 function otherSync(){var on=picks(goalBox()).indexOf('其他')>=0;$('goal_o_box').hidden=!on}
+function meetSync(){['meetF','meetI'].forEach(function(id){var b=$(id+'_o_box');if(b)b.hidden=picks(id).indexOf('其他')<0})}
+document.querySelectorAll('#meetF input,#meetI input').forEach(function(x){x.addEventListener('change',meetSync)});
 /* 身分決定看到哪一組選項：新創看「想解決的事」，其他身分看「來這場想做什麼」 */
 function roleSync(){var st=isSt();$('goalS').hidden=!st;$('goalN').hidden=st;$('l_goal').innerHTML=L(st?'goalSt':'goalNon');otherSync()}
 document.querySelectorAll('input[name=role]').forEach(function(x){x.addEventListener('change',function(){roleSync();clr()})});
@@ -527,7 +529,7 @@ $('f').addEventListener('submit',function(e){e.preventDefault();clr();
  var joined=goals.join('、'),pre=st?'':'非新創：',note=v('talk'),stuck,talk;
  if((pre+joined).length<=60){stuck=pre+joined;talk=note||'－'}
  else{stuck=pre+goals[0];talk=('想做：'+joined+(note?'｜補充：'+note:'')).slice(0,300)}
- var mf=picks('meetF'),mi=picks('meetI'),meet=[mf.length?'F: '+mf.join('、'):'',mi.length?'I: '+mi.join('、'):''].filter(Boolean).join('｜')||'－';
+ var mo=function(L,id){var t=v(id);return L.map(function(g){return g==='其他'&&t?'其他：'+t:g})};var mf=mo(picks('meetF'),'meetF_o'),mi=mo(picks('meetI'),'meetI_o'),meet=[mf.length?'職能：'+mf.join('、'):'',mi.length?'產業：'+mi.join('、'):''].filter(Boolean).join('｜')||'－';   /* 12/2 晚：F／I 改寫成職能／產業，總部看得懂；兩組都能選其他自己寫 */
  var rec=track==='p'?(v('refby')?'推薦人：'+v('refby'):'－'):(v('url')?'網址：'+v('url'):'－');
  var body={name:v('name'),company_title:v('ct'),email:v('email'),role:r,partner:track==='p'?PARTNERS[code][0]:PUBN[pub],via:track==='p'?'p-'+code:'pub-'+pub,
   q:{stuck:stuck,talk:talk,meet:meet,rec:rec,ask:v('ask')||'－'},lang:lang,_honey:$('_honey').value};
