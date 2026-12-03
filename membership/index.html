@@ -283,10 +283,18 @@ h3.mini{font-size:17px;font-weight:700;margin:6px 0 14px;color:var(--orange-3)}
     <div class="qpage" data-page="who">
       <h2 data-en="Who you are" data-zh="你是誰">Who you are</h2>
       <p class="sub" data-en="Enough for us to reach you and know where you sit." data-zh="讓我們找得到你，也知道你站在什麼位置。">Enough for us to reach you and know where you sit.</p>
-      <div class="field" data-required>
-        <label class="flabel"><span data-en="Full name" data-zh="姓名">Full name</span><span class="req">●</span></label>
-        <input class="ctrl" name="name" autocomplete="name" data-en-ph="Wang Hsiao-ming" data-zh-ph="例：王小明">
-        <div class="err" data-en="This field is required." data-zh="此欄位為必填。">This field is required.</div>
+      <!-- 12/03 Vincent：要能直接做電子名片，中文名、英文名、手機、職稱、email 都要收到 -->
+      <div class="row2">
+        <div class="field" data-required>
+          <label class="flabel"><span data-en="Name in Chinese" data-zh="中文名">Name in Chinese</span><span class="req">●</span></label>
+          <input class="ctrl" name="name" autocomplete="name" data-en-ph="e.g. 王小明 (or your English name)" data-zh-ph="例：王小明">
+          <div class="err" data-en="This field is required." data-zh="此欄位為必填。">This field is required.</div>
+        </div>
+        <div class="field" data-required>
+          <label class="flabel"><span data-en="Name in English" data-zh="英文名">Name in English</span><span class="req">●</span></label>
+          <input class="ctrl" name="name_en" autocomplete="off" data-en-ph="e.g. Vincent Wang" data-zh-ph="例：Vincent Wang">
+          <div class="err" data-en="This field is required." data-zh="此欄位為必填。">This field is required.</div>
+        </div>
       </div>
       <div class="row2">
         <div class="field" data-required>
@@ -295,7 +303,7 @@ h3.mini{font-size:17px;font-weight:700;margin:6px 0 14px;color:var(--orange-3)}
           <div class="err" data-en="This field is required." data-zh="此欄位為必填。">This field is required.</div>
         </div>
         <div class="field" data-required>
-          <label class="flabel"><span data-en="Title" data-zh="職稱">Title</span><span class="req">●</span></label>
+          <label class="flabel"><span data-en="Title (English or Chinese)" data-zh="職稱（中文或英文都可以）">Title (English or Chinese)</span><span class="req">●</span></label>
           <input class="ctrl" name="title" autocomplete="organization-title" data-en-ph="VP of Sales" data-zh-ph="例：業務副總">
           <div class="err" data-en="This field is required." data-zh="此欄位為必填。">This field is required.</div>
         </div>
@@ -307,7 +315,7 @@ h3.mini{font-size:17px;font-weight:700;margin:6px 0 14px;color:var(--orange-3)}
           <div class="err" data-en="A valid email is required." data-zh="請填寫有效的 email。">A valid email is required.</div>
         </div>
         <div class="field" data-required>
-          <label class="flabel"><span data-en="Mobile or LINE ID" data-zh="手機或 LINE ID">Mobile or LINE ID</span><span class="req">●</span></label>
+          <label class="flabel"><span data-en="Mobile" data-zh="手機">Mobile</span><span class="req">●</span></label>
           <input class="ctrl" name="contact" autocomplete="tel" data-en-ph="+886 9xx xxx xxx" data-zh-ph="例：0912 345 678">
           <div class="err" data-en="This field is required." data-zh="此欄位為必填。">This field is required.</div>
         </div>
@@ -755,7 +763,7 @@ function mail(subject, rows, auto, only){
   });
   return Promise.all(sends);
 }
-var FIELD_ZH = { lp_function:'能幫的職能', lp_industry:'最熟的產業', name:'姓名', company:'公司', title:'職稱', email:'Email', contact:'手機或 LINE', referral:'怎麼認識我們', industries:'最熟的產業', doors_open:'打得開門的公司或部門',
+var FIELD_ZH = { lp_function:'能幫的職能', lp_industry:'最熟的產業', name:'中文名', name_en:'英文名', company:'公司', title:'職稱', email:'Email', contact:'手機', referral:'怎麼認識我們', industries:'最熟的產業', doors_open:'打得開門的公司或部門',
   one_year:'一年後想拿到什麼', call_time:'方便聊的時段', rep2_name:'第二位代表', rep2_title:'第二位代表職稱', rep2_email:'第二位代表 Email', inv_title:'公司抬頭', inv_taxid:'統一編號', source:'來源' };
 function mailRows(a){
   var r={'路線':PATH_LABEL[PATH][0]};
