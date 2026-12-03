@@ -383,6 +383,9 @@ input[type=text]:focus,input[type=email]:focus,textarea:focus{outline:none;borde
 .grp-c{grid-template-columns:repeat(2,1fr)}
 .grp.org{grid-column:1/-1}.grp.org .grp-c{grid-template-columns:repeat(3,1fr)}
 @media (max-width:760px){.grps{grid-template-columns:1fr!important}.grp-c,.grp.org .grp-c{grid-template-columns:1fr}}
+
+/* 12/03：登入後幫別人報名 */
+.who2 .other{background:none;border:0;padding:0 2px;margin-left:6px;min-height:44px;color:var(--or2);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 </style>
 </head>
 <body><div class="bgfx" aria-hidden="true"><div class="grid"></div><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
@@ -458,7 +461,7 @@ var M={name:['請填姓名。','Please enter your name.'],ct:['請填公司與�
  role:['請選你的身分。','Please choose your role.'],goal:['請至少選一項。','Please pick at least one.'],
  ok:['請勾選個資告知，才能送出。','Please check the privacy notice to submit.'],fail:['送出沒有成功，請再試一次。','Submission failed. Please try again.'],net:['網路好像斷了，已填的內容都還在，請再試一次。','Network error. Your answers are kept; please try again.'],
  glfail:['Google 登入沒有成功，直接填下面三格也可以。','Google login failed. You can fill in the three fields below instead.'],
- who:['已用 Google 登入：%s','Logged in with Google: %s'],goalSt:['你們現在最想解決哪幾件事','What are you trying to solve?'],goalNon:['來這場想做什麼','What brings you to this event?']};
+ who:['已用 Google 登入：%s','Logged in with Google: %s'],other:['幫別人報名','Registering someone else?'],goalSt:['你們現在最想解決哪幾件事','What are you trying to solve?'],goalNon:['來這場想做什麼','What brings you to this event?']};
 var L=function(k){return M[k][lang==='en'?1:0]};
 function setLang(l){lang=l;ls(LK,l);document.documentElement.lang=l==='en'?'en':'zh-Hant';
  document.querySelectorAll('[data-zh]').forEach(function(el){el.innerHTML=el.getAttribute('data-'+l)});
@@ -485,10 +488,14 @@ $('q5p').hidden=track!=='p';$('q5g').hidden=track==='p';
 /* 登入：Google 或三格 */
 var sess=ss(SK),user=null;try{user=JSON.parse(ss(SK+'_u')||'null')}catch(e){}
 var INAPP=/Line\/|FBAN|FBAV|Instagram/i.test(navigator.userAgent);
-function showUser(u){if(!u)return;user=u;$('gwho').hidden=false;$('gwho').textContent=L('who').replace('%s',(u.name||'')+' · '+(u.email||''));$('mailbox').hidden=true;$('gl').hidden=true;if(u.name&&!$('name').value)$('name').value=u.name}
+function showUser(u){if(!u)return;user=u;var w=$('gwho');w.hidden=false;w.textContent=L('who').replace('%s',(u.name||'')+' · '+(u.email||'')+' ');
+ var o=document.createElement('button');o.type='button';o.className='other';o.textContent=L('other');w.appendChild(o);   /* 12/03 Vincent：有人要幫主管報名，登入後也要能改填對方的姓名、公司職稱、Email */
+ o.addEventListener('click',function(){var me=user&&user.name;sess=null;user=null;try{sessionStorage.removeItem(SK);sessionStorage.removeItem(SK+'_u')}catch(e){}w.hidden=true;w.textContent='';$('mailbox').hidden=false;$('gl').hidden=INAPP;if(me&&$('name').value===me)$('name').value='';$('ct').value='';$('email').value='';$('name').focus()});
+ $('mailbox').hidden=true;$('gl').hidden=true;if(u.name&&!$('name').value)$('name').value=u.name}
 window.onCred=function(r){fetch(WK+'/auth/google',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({credential:r.credential})}).then(function(x){return x.json()}).then(function(j){
  if(j&&j.ok&&j.s){sess=j.s;ss(SK,j.s);ss(SK+'_u',JSON.stringify(j.user));showUser(j.user);if(j.known&&j.known.company_title&&!$('ct').value)$('ct').value=j.known.company_title}else bad('glfail')}).catch(function(){bad('glfail')})};
 if(sess&&user)showUser(user);
+onLang.push(function(){if(sess&&user)showUser(user)});
 if(INAPP){$('gl').hidden=true;$('glinapp').hidden=false}else{var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=function(){try{google.accounts.id.initialize({client_id:CID,callback:window.onCred,ux_mode:'popup'});google.accounts.id.renderButton($('gbtn'),{theme:'filled_black',size:'large',shape:'pill',text:'signin_with',width:240,locale:lang==='en'?'en':'zh-TW'})}catch(e){}};document.head.appendChild(s)}
 
 var v=function(id){return String($(id).value||'').trim()};
