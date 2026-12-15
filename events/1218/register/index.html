@@ -393,15 +393,32 @@ input[type=text]:focus,input[type=email]:focus,textarea:focus{outline:none;borde
 
 /* 12/15 Panel 1 加 Price Lu 變三位：兩場 Panel 各佔一整列、三欄，跟主辦團隊同寬；手機照舊一欄 */
 @media (min-width:761px){.grp.p3{grid-column:1/-1}.grp.p3 .grp-c{grid-template-columns:repeat(3,1fr)}}
-/* 12/15 四桌圓桌：沿用 .fit 卡，內放灰階 logo 牆，hover 回彩色 */
+/* 12/15 四桌圓桌：沿用 .fit 卡，內放灰階 logo 牆，hover 回彩色；每個 logo 連到該公司官網 */
 .rts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
 .rtc p{margin-bottom:18px}
 .rtw{list-style:none;margin:auto 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;position:relative;z-index:1}
-.rtl{display:flex;align-items:center;justify-content:center;height:56px;padding:0 12px;background:#fff;border-radius:10px;min-width:0}
-.rtl img{display:block;max-height:26px;max-width:100%;width:auto;object-fit:contain;filter:grayscale(1);opacity:.78;transition:filter .3s,opacity .3s}
+.rtl{height:56px;background:#fff;border-radius:10px;min-width:0;transition:box-shadow .25s,transform .25s}
+.rtl a{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:44px;padding:0 12px;border-radius:inherit;outline:none}
+.rtl a:focus-visible{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--tc,var(--or2))}
+.rtl img{display:block;max-height:26px;max-width:100%;width:auto;object-fit:contain;filter:grayscale(1);opacity:.78;transition:filter .3s,opacity .3s,transform .3s}
 .rtl img[src*='tutis']{max-height:42px}.rtl img[src*='salesforce']{max-height:36px}
-.rtl.tx span{color:#3A4458;font-weight:700;font-size:13px;line-height:1.25;text-align:center}
-.rtl:hover img,.rtc:hover .rtl img{filter:none;opacity:1}
+.rtl img[src*='jenfang']{max-height:46px}.rtl img[src*='andrews']{max-height:32px}.rtl img[src*='preprican']{max-height:30px}.rtl img[src*='yourator']{max-height:24px}
+.rtl:hover img,.rtl a:focus-visible img,.rtc:hover .rtl img,.rtc:focus-within .rtl img{filter:none;opacity:1}
+.rtl:hover{box-shadow:0 0 0 2px var(--tc,var(--or2)),0 8px 20px rgba(0,0,0,.35);transform:translateY(-2px)}
+.rtl:hover img{transform:scale(1.04)}
+/* 12/15 桌色＝總部掛牌桌色：平時一條淡頂條＋色點；hover／focus 疊一層慢慢流轉的桌色漸層 */
+.fit.rtc{background:linear-gradient(90deg,var(--tc),color-mix(in srgb,var(--tc) 35%,transparent) 55%,transparent) top/100% 3px no-repeat,linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015))}
+.rtc>*{position:relative;z-index:1}
+.rtc::before{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s ease;
+  background:linear-gradient(125deg,color-mix(in srgb,var(--tc) 34%,transparent) 0%,color-mix(in srgb,color-mix(in srgb,var(--tc) 55%,#fff) 20%,transparent) 30%,transparent 55%,color-mix(in srgb,var(--tc) 22%,transparent) 80%,color-mix(in srgb,var(--tc) 30%,transparent) 100%);
+  background-size:220% 220%;background-position:0% 30%}
+.rtc .fit-n{color:color-mix(in srgb,var(--tc) 50%,#fff);display:flex;align-items:center}
+.rt-dot{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%;background:var(--tc);margin-right:10px;box-shadow:0 0 0 3px color-mix(in srgb,var(--tc) 28%,transparent)}
+.fit.rtc:hover,.fit.rtc:focus-within{border-color:var(--tc)}
+.rtc:hover::before,.rtc:focus-within::before{opacity:1;animation:rtflow 7s ease-in-out infinite alternate}
+@keyframes rtflow{0%{background-position:0% 30%}50%{background-position:70% 60%}100%{background-position:100% 70%}}
+@media (hover:none){.rtc::before{opacity:.35;animation:none}}
+@media (prefers-reduced-motion:reduce){.rtc:hover::before,.rtc:focus-within::before{animation:none}}
 .rt-src{color:var(--mute);font-size:13px;margin-top:18px}
 @media (max-width:760px){.rts{grid-template-columns:1fr;gap:14px}.rtw{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
