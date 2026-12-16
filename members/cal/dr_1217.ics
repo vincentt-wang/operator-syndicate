@@ -4,11 +4,11 @@ PRODID:-//EvoScale Capital//Deal Room//ZH
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:dr_1217@evoscalecapital.com
-DTSTAMP:20261203T082040Z
+DTSTAMP:20261216T042400Z
 DTSTART:20261218T083000Z
 DTEND:20261218T113000Z
 SUMMARY:一春資本 Deal Room
-DESCRIPTION:活動頁：https://evoscalecapital.com/events/1218/
-LOCATION:INNOPAD 臺北新創旗艦基地，台北市南港區忠孝東路七段 12 號 3 樓
+DESCRIPTION:會前資料在一春成員專區，登入後點這一場的「會前資料」。
+LOCATION:INNOPAD 臺北新創旗艦基地 4F，台北市南港區忠孝東路七段 12 號（1F 手扶梯到 3F，轉電梯到 4F）
 END:VEVENT
 END:VCALENDAR
