@@ -47,6 +47,7 @@ legend small{display:block;font-weight:500;color:var(--tx3);font-size:.88rem;mar
 .opts input:focus-visible+span{outline:2px solid var(--navy);outline-offset:2px}
 .rate span{min-width:52px;justify-content:center;font-weight:700}
 .rlab{display:flex;justify-content:space-between;color:var(--tx3);font-size:.85rem;margin-top:6px;max-width:310px}
+.seg{margin-top:16px;padding-top:14px;border-top:1px dashed #E2E8F0}.seg h4{font-size:.95rem;color:var(--tx2);margin:0 0 4px}.seg .sr{margin-top:10px}.seg .sr b{display:block;font-size:.9rem;color:var(--tx);margin-bottom:6px}
 .oth{margin-top:8px}.oth[hidden]{display:none}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--or);color:#fff;font:700 1.05rem var(--fb);cursor:pointer;margin-top:18px}
 .btn:disabled{opacity:.55;cursor:wait}
@@ -73,7 +74,8 @@ footer{margin-top:28px;color:var(--tx3);font-size:.85rem;text-align:center}
 <section class="card" id="c1"><h2 data-zh="今天這一場" data-en="Today">今天這一場</h2>
  <fieldset><legend><span data-zh="1. 您今天待到哪個環節？" data-en="1. How far into today's program did you stay?">1. 您今天待到哪個環節？</span><b class="req">*</b><small data-zh="提早離開也沒關係，照實選就好，我們用來調整下次的流程" data-en="Leaving early is fine. Please pick what happened so we can improve the flow">提早離開也沒關係，照實選就好，我們用來調整下次的流程</small></legend><div class="opts" data-q="left"></div></fieldset>
  <fieldset><legend><span data-zh="2. 今天這場整體的收穫，您會給幾分？" data-en="2. Overall, how valuable was today for you?">2. 今天這場整體的收穫，您會給幾分？</span><b class="req">*</b></legend>
-  <div class="opts rate" data-q="rate"></div><div class="rlab"><span data-zh="1 收穫不多" data-en="1 Not much">1 收穫不多</span><span data-zh="5 很有收穫" data-en="5 Very valuable">5 很有收穫</span></div></fieldset>
+  <div class="opts rate" data-q="rate"></div><div class="rlab"><span data-zh="1 收穫不多" data-en="1 Not much">1 收穫不多</span><span data-zh="5 很有收穫" data-en="5 Very valuable">5 很有收穫</span></div>
+  <div class="seg"><h4 data-zh="各環節也分別給個分數（1 收穫不多，5 很有收穫）" data-en="Please also rate each part (1 Not much, 5 Very valuable)">各環節也分別給個分數（1 收穫不多，5 很有收穫）</h4><div class="sr"><b data-zh="Panel 1 打進大企業" data-en="Panel 1: Selling to large enterprises">Panel 1 打進大企業</b><div class="opts rate" data-q="r_p1"></div></div><div class="sr"><b data-zh="Panel 2 出海黑手黨" data-en="Panel 2: Going global">Panel 2 出海黑手黨</b><div class="opts rate" data-q="r_p2"></div></div><div class="sr"><b data-zh="分組圓桌" data-en="Roundtables">分組圓桌</b><div class="opts rate" data-q="r_rt"></div></div></div></fieldset>
  <fieldset><legend><span data-zh="3. 哪一個環節對您最有幫助？" data-en="3. Which part helped you most?">3. 哪一個環節對您最有幫助？</span><b class="req">*</b></legend><div class="opts" data-q="best"></div>
   <input class="oth" data-oth="best" hidden maxlength="200" data-ph-zh="請寫一下是哪個環節" data-ph-en="Tell us which part"></fieldset>
  <fieldset><legend><span data-zh="4. 圓桌的進行方式（前 20 分鐘固定桌、後 10 分鐘換桌）對您來說？" data-en="4. How did the roundtable format work for you (20 minutes at your table, then 10 minutes to switch)?">4. 圓桌的進行方式（前 20 分鐘固定桌、後 10 分鐘換桌）對您來說？</span><b class="req">*</b></legend><div class="opts" data-q="rt"></div>
@@ -107,6 +109,9 @@ footer{margin-top:28px;color:var(--tx3);font-size:.85rem;text-align:center}
 var WK='https://evoscale-forms.comicbnb.workers.dev',SID='dr_1218';
 var Q={
  rate:[['1','1'],['2','2'],['3','3'],['4','4'],['5','5']],
+ r_p1:[['1','1'],['2','2'],['3','3'],['4','4'],['5','5'],['沒參加','Missed it']],
+ r_p2:[['1','1'],['2','2'],['3','3'],['4','4'],['5','5'],['沒參加','Missed it']],
+ r_rt:[['1','1'],['2','2'],['3','3'],['4','4'],['5','5'],['沒參加','Missed it']],
  best:[['Panel 1 打進大企業','Panel 1: Selling to large enterprises'],['Panel 2 出海黑手黨','Panel 2: Going global'],['分組圓桌','Roundtables'],['會後自由交流','Open networking'],['其他','Other']],
  rt:[['時間剛好','Just right'],['希望圓桌更長','Roundtables should be longer'],['希望多一點換桌時間','More time to switch tables'],['這次沒有參加圓桌','Did not join a roundtable'],['其他','Other']],
  stuck:[['找第一批企業客戶','First enterprise customers'],['打進大企業採購流程','Getting through enterprise procurement'],['出海先簽直客還是走代理商','Going global: direct or distributors'],['找海外通路或合作夥伴','Overseas channels or partners'],['下一輪募資','Next funding round'],['定價與合約','Pricing and contracts'],['其他','Other']],
@@ -127,7 +132,7 @@ function apply(l){document.documentElement.lang=l==='en'?'en':'zh-Hant';document
 apply(L);document.getElementById('lang').addEventListener('click',function(){L=L==='en'?'zh':'en';apply(L)});
 var f=document.getElementById('f'),err=document.getElementById('err'),go=document.getElementById('go');
 var NORT=['聽完 Panel 2，沒參加圓桌','聽完 Panel 1 就離開','Panel 開始前就離開'];   /* 12/18 Vincent：有人聽完 Panel 或沒參加圓桌就走，第 4 題自動帶「沒有參加圓桌」，好算流失率 */
-f.addEventListener('change',function(e){var n=e.target.name;if(n==='left'){var no=NORT.indexOf(e.target.value)>=0,x=f.querySelector('input[name="rt"][value="這次沒有參加圓桌"]');if(no&&x){x.checked=true;f.querySelector('[data-oth="rt"]').hidden=true}}if(n==='stuck'||n==='topic'||n==='best'||n==='rt'){var o=f.querySelector('[data-oth="'+n+'"]'),on=!!f.querySelector('input[name="'+n+'"][value="其他"]:checked');o.hidden=!on;if(on)o.focus()}});
+f.addEventListener('change',function(e){var n=e.target.name;if(n==='left'){var no=NORT.indexOf(e.target.value)>=0,x=f.querySelector('input[name="rt"][value="這次沒有參加圓桌"]');if(no&&x){x.checked=true;f.querySelector('[data-oth="rt"]').hidden=true}var MISS={'聽完 Panel 2，沒參加圓桌':['r_rt'],'聽完 Panel 1 就離開':['r_p2','r_rt'],'Panel 開始前就離開':['r_p1','r_p2','r_rt']}[e.target.value]||[];MISS.forEach(function(q){var y=f.querySelector('input[name="'+q+'"][value="沒參加"]');if(y)y.checked=true});   /* 12/18 Vincent：Panel 1、Panel 2、圓桌分開評分；沒待到的環節自動帶「沒參加」 */}if(n==='stuck'||n==='topic'||n==='best'||n==='rt'){var o=f.querySelector('[data-oth="'+n+'"]'),on=!!f.querySelector('input[name="'+n+'"][value="其他"]:checked');o.hidden=!on;if(on)o.focus()}});
 function vals(n){return [].map.call(f.querySelectorAll('input[name="'+n+'"]:checked'),function(x){return x.value})}
 function fail(zh,en,el){err.textContent=L==='en'?en:zh;err.hidden=false;if(el){el.scrollIntoView({behavior:'smooth',block:'center'});try{el.focus({preventScroll:true})}catch(e){}}}
 try{var sv=JSON.parse(ls('qs_me')||'null');if(sv)['name','email','company','title'].forEach(function(k){if(sv[k])f.elements[k].value=sv[k]})}catch(e){}
@@ -138,8 +143,8 @@ f.addEventListener('submit',function(ev){ev.preventDefault();err.hidden=true;
  for(var k of ['name','email','company','title'])if(!b[k])return fail('請填姓名、Email、公司、職稱。','Please fill in name, email, company and title.',f.elements[k]);
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email))return fail('Email 格式看起來不對。','That email does not look right.',f.elements.email);
  var oth=function(n,v){return v.indexOf('其他')>=0?f.querySelector('[data-oth="'+n+'"]').value.trim():''};
- b.rate=vals('rate')[0]||'';b.best=vals('best')[0]||'';b.rt=vals('rt')[0]||'';b.stuck=vals('stuck');b.topic=vals('topic');b.innopad=vals('innopad')[0]||'';b.left=vals('left')[0]||'';b.back=vals('back')[0]||'';b.nps=vals('nps')[0]||'';b.times=vals('times')[0]||'';
- var miss=[['left',b.left],['rate',b.rate],['best',b.best],['rt',b.rt],['stuck',b.stuck.length],['topic',b.topic.length],['innopad',b.innopad],['back',b.back],['nps',b.nps],['times',b.times]].sort(function(a,c){var o=['left','rate','best','rt','back','nps','times','stuck','topic','innopad'];return o.indexOf(a[0])-o.indexOf(c[0])}).filter(function(x){return !x[1]})[0];
+ b.rate=vals('rate')[0]||'';b.r_p1=vals('r_p1')[0]||'';b.r_p2=vals('r_p2')[0]||'';b.r_rt=vals('r_rt')[0]||'';b.best=vals('best')[0]||'';b.rt=vals('rt')[0]||'';b.stuck=vals('stuck');b.topic=vals('topic');b.innopad=vals('innopad')[0]||'';b.left=vals('left')[0]||'';b.back=vals('back')[0]||'';b.nps=vals('nps')[0]||'';b.times=vals('times')[0]||'';
+ var miss=[['left',b.left],['rate',b.rate],['r_p1',b.r_p1],['r_p2',b.r_p2],['r_rt',b.r_rt],['best',b.best],['rt',b.rt],['stuck',b.stuck.length],['topic',b.topic.length],['innopad',b.innopad],['back',b.back],['nps',b.nps],['times',b.times]].sort(function(a,c){var o=['left','rate','r_p1','r_p2','r_rt','best','rt','back','nps','times','stuck','topic','innopad'];return o.indexOf(a[0])-o.indexOf(c[0])}).filter(function(x){return !x[1]})[0];
  if(miss)return fail('第 1 到 10 題請都選一下。','Please answer questions 1 to 10.',f.querySelector('[data-q="'+miss[0]+'"]'));
  b.stuck_o=oth('stuck',b.stuck);b.topic_o=oth('topic',b.topic);b.best_o=oth('best',[b.best]);b.rt_o=oth('rt',[b.rt]);
  for(var ok of [['best',b.best_o,b.best],['rt',b.rt_o,b.rt]])if(ok[2]==='其他'&&!ok[1])return fail('選了「其他」，請寫一下。','You picked Other. Please tell us more.',f.querySelector('[data-oth="'+ok[0]+'"]'));
