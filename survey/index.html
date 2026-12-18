@@ -71,24 +71,29 @@ footer{margin-top:28px;color:var(--tx3);font-size:.85rem;text-align:center}
  </div>
 </section>
 <section class="card" id="c1"><h2 data-zh="今天這一場" data-en="Today">今天這一場</h2>
- <fieldset><legend><span data-zh="1. 今天這場整體的收穫，您會給幾分？" data-en="1. Overall, how valuable was today for you?">1. 今天這場整體的收穫，您會給幾分？</span><b class="req">*</b></legend>
+ <fieldset><legend><span data-zh="1. 您今天待到哪個環節？" data-en="1. How far into today's program did you stay?">1. 您今天待到哪個環節？</span><b class="req">*</b><small data-zh="提早離開也沒關係，照實選就好，我們用來調整下次的流程" data-en="Leaving early is fine. Please pick what happened so we can improve the flow">提早離開也沒關係，照實選就好，我們用來調整下次的流程</small></legend><div class="opts" data-q="left"></div></fieldset>
+ <fieldset><legend><span data-zh="2. 今天這場整體的收穫，您會給幾分？" data-en="2. Overall, how valuable was today for you?">2. 今天這場整體的收穫，您會給幾分？</span><b class="req">*</b></legend>
   <div class="opts rate" data-q="rate"></div><div class="rlab"><span data-zh="1 收穫不多" data-en="1 Not much">1 收穫不多</span><span data-zh="5 很有收穫" data-en="5 Very valuable">5 很有收穫</span></div></fieldset>
- <fieldset><legend><span data-zh="2. 哪一個環節對您最有幫助？" data-en="2. Which part helped you most?">2. 哪一個環節對您最有幫助？</span><b class="req">*</b></legend><div class="opts" data-q="best"></div>
+ <fieldset><legend><span data-zh="3. 哪一個環節對您最有幫助？" data-en="3. Which part helped you most?">3. 哪一個環節對您最有幫助？</span><b class="req">*</b></legend><div class="opts" data-q="best"></div>
   <input class="oth" data-oth="best" hidden maxlength="200" data-ph-zh="請寫一下是哪個環節" data-ph-en="Tell us which part"></fieldset>
- <fieldset><legend><span data-zh="3. 圓桌的進行方式（前 20 分鐘固定桌、後 10 分鐘換桌）對您來說？" data-en="3. How did the roundtable format work for you (20 minutes at your table, then 10 minutes to switch)?">3. 圓桌的進行方式（前 20 分鐘固定桌、後 10 分鐘換桌）對您來說？</span><b class="req">*</b></legend><div class="opts" data-q="rt"></div>
+ <fieldset><legend><span data-zh="4. 圓桌的進行方式（前 20 分鐘固定桌、後 10 分鐘換桌）對您來說？" data-en="4. How did the roundtable format work for you (20 minutes at your table, then 10 minutes to switch)?">4. 圓桌的進行方式（前 20 分鐘固定桌、後 10 分鐘換桌）對您來說？</span><b class="req">*</b></legend><div class="opts" data-q="rt"></div>
   <input class="oth" data-oth="rt" hidden maxlength="200" data-ph-zh="請寫一下您的想法" data-ph-en="Tell us more"></fieldset>
+ <fieldset><legend><span data-zh="5. 下一場一春的活動，您還會想來嗎？" data-en="5. Would you come to the next EvoScale event?">5. 下一場一春的活動，您還會想來嗎？</span><b class="req">*</b></legend><div class="opts" data-q="back"></div></fieldset>
+ <fieldset><legend><span data-zh="6. 您有多大可能把一春的活動推薦給朋友或同事？" data-en="6. How likely are you to recommend EvoScale events to a friend or colleague?">6. 您有多大可能把一春的活動推薦給朋友或同事？</span><b class="req">*</b></legend>
+  <div class="opts rate" data-q="nps"></div><div class="rlab" style="max-width:none"><span data-zh="0 完全不會" data-en="0 Not at all">0 完全不會</span><span data-zh="10 一定會" data-en="10 Definitely">10 一定會</span></div></fieldset>
+ <fieldset><legend><span data-zh="7. 這是您第幾次參加一春的活動？" data-en="7. How many EvoScale events have you attended, including today?">7. 這是您第幾次參加一春的活動？</span><b class="req">*</b></legend><div class="opts" data-q="times"></div></fieldset>
 </section>
 <section class="card" id="c2"><h2 data-zh="您的團隊" data-en="Your team">您的團隊</h2>
- <fieldset><legend><span data-zh="4. 您的團隊目前最想突破的是哪一塊？" data-en="4. What is your team working hardest to unlock right now?">4. 您的團隊目前最想突破的是哪一塊？</span><b class="req">*</b><small data-zh="可複選" data-en="Pick all that apply">可複選</small></legend><div class="opts" data-q="stuck" data-m="1"></div>
+ <fieldset><legend><span data-zh="8. 您的團隊目前最想突破的是哪一塊？" data-en="8. What is your team working hardest to unlock right now?">8. 您的團隊目前最想突破的是哪一塊？</span><b class="req">*</b><small data-zh="可複選" data-en="Pick all that apply">可複選</small></legend><div class="opts" data-q="stuck" data-m="1"></div>
   <input class="oth" data-oth="stuck" hidden maxlength="200" data-ph-zh="請寫一下是哪一塊" data-ph-en="Tell us what it is"></fieldset>
- <fieldset><legend><span data-zh="5. 下次您最想聽哪個主題的 Panel？" data-en="5. Which panel topic would you most like next time?">5. 下次您最想聽哪個主題的 Panel？</span><b class="req">*</b><small data-zh="可複選" data-en="Pick all that apply">可複選</small></legend><div class="opts" data-q="topic" data-m="1"></div>
+ <fieldset><legend><span data-zh="9. 下次您最想聽哪個主題的 Panel？" data-en="9. Which panel topic would you most like next time?">9. 下次您最想聽哪個主題的 Panel？</span><b class="req">*</b><small data-zh="可複選" data-en="Pick all that apply">可複選</small></legend><div class="opts" data-q="topic" data-m="1"></div>
   <input class="oth" data-oth="topic" hidden maxlength="200" data-ph-zh="想聽的主題" data-ph-en="Topic you'd like"></fieldset>
- <fieldset><legend><span data-zh="6. 想請教一下，您的團隊目前是否進駐 INNOPAD？" data-en="6. Is your team currently based at INNOPAD?">6. 想請教一下，您的團隊目前是否進駐 INNOPAD？</span><b class="req">*</b></legend><div class="opts" data-q="innopad"></div></fieldset>
+ <fieldset><legend><span data-zh="10. 想請教一下，您的團隊目前是否進駐 INNOPAD？" data-en="10. Is your team currently based at INNOPAD?">10. 想請教一下，您的團隊目前是否進駐 INNOPAD？</span><b class="req">*</b></legend><div class="opts" data-q="innopad"></div></fieldset>
 </section>
 <section class="card" id="c3"><h2 data-zh="想多說一點（選填）" data-en="Anything else (optional)">想多說一點（選填）</h2>
- <fieldset><legend><span data-zh="7. 今天在圓桌或 Panel 聽到、最想帶回去用的一個建議是什麼？" data-en="7. What is one piece of advice from today you'll put to use?">7. 今天在圓桌或 Panel 聽到、最想帶回去用的一個建議是什麼？</span></legend><textarea name="take" maxlength="500"></textarea></fieldset>
- <fieldset><legend><span data-zh="8. 有什麼建議能讓下一場活動辦得更好？" data-en="8. What would make the next event better?">8. 有什麼建議能讓下一場活動辦得更好？</span></legend><textarea name="better" maxlength="500"></textarea></fieldset>
- <fieldset><legend><span data-zh="9. 今天還想給我們什麼回饋？" data-en="9. Any other feedback for us today?">9. 今天還想給我們什麼回饋？</span></legend><textarea name="more" maxlength="500"></textarea></fieldset>
+ <fieldset><legend><span data-zh="11. 今天在圓桌或 Panel 聽到、最想帶回去用的一個建議是什麼？" data-en="11. What is one piece of advice from today you'll put to use?">11. 今天在圓桌或 Panel 聽到、最想帶回去用的一個建議是什麼？</span></legend><textarea name="take" maxlength="500"></textarea></fieldset>
+ <fieldset><legend><span data-zh="12. 有什麼建議能讓下一場活動辦得更好？" data-en="12. What would make the next event better?">12. 有什麼建議能讓下一場活動辦得更好？</span></legend><textarea name="better" maxlength="500"></textarea></fieldset>
+ <fieldset><legend><span data-zh="13. 今天還想給我們什麼回饋？" data-en="13. Any other feedback for us today?">13. 今天還想給我們什麼回饋？</span></legend><textarea name="more" maxlength="500"></textarea></fieldset>
  <button type="submit" class="btn" id="go" data-zh="送出" data-en="Submit">送出</button>
  <p class="err" id="err" role="alert" hidden></p>
 </section>
@@ -106,7 +111,11 @@ var Q={
  rt:[['時間剛好','Just right'],['希望圓桌更長','Roundtables should be longer'],['希望多一點換桌時間','More time to switch tables'],['這次沒有參加圓桌','Did not join a roundtable'],['其他','Other']],
  stuck:[['找第一批企業客戶','First enterprise customers'],['打進大企業採購流程','Getting through enterprise procurement'],['出海先簽直客還是走代理商','Going global: direct or distributors'],['找海外通路或合作夥伴','Overseas channels or partners'],['下一輪募資','Next funding round'],['定價與合約','Pricing and contracts'],['其他','Other']],
  topic:[['企業銷售','Enterprise sales'],['出海','Going global'],['募資','Fundraising'],['定價與合約','Pricing and contracts'],['人才與組織','Talent and org'],['品牌行銷','Brand and marketing'],['其他','Other']],
- innopad:[['已進駐','Yes, based at INNOPAD'],['正在申請或考慮中','Applying or considering'],['沒有','No']]
+ innopad:[['已進駐','Yes, based at INNOPAD'],['正在申請或考慮中','Applying or considering'],['沒有','No']],
+ left:[['待到最後（含會後交流）','Stayed to the end, including networking'],['圓桌結束就離開','Left right after the roundtables'],['聽完 Panel 2，沒參加圓桌','Left after Panel 2, skipped roundtables'],['聽完 Panel 1 就離開','Left after Panel 1'],['Panel 開始前就離開','Left before the panels']],
+ back:[['一定會','Definitely'],['可能會','Probably'],['看主題再決定','Depends on the topic'],['應該不會','Probably not']],
+ nps:[['0','0'],['1','1'],['2','2'],['3','3'],['4','4'],['5','5'],['6','6'],['7','7'],['8','8'],['9','9'],['10','10']],
+ times:[['第一次','First time'],['第二次','Second time'],['三次以上','Three or more']]
 };
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 var qs=new URLSearchParams(location.search),L=qs.get('lang')==='en'?'en':'zh';   /* 12/16 Vincent：打開一律中文，要英文再切 */
@@ -117,7 +126,8 @@ function apply(l){document.documentElement.lang=l==='en'?'en':'zh-Hant';document
  document.querySelectorAll('[data-ph-zh]').forEach(function(e){e.placeholder=e.getAttribute('data-ph-'+l)});document.getElementById('lang').textContent=l==='en'?'中文':'English';}
 apply(L);document.getElementById('lang').addEventListener('click',function(){L=L==='en'?'zh':'en';apply(L)});
 var f=document.getElementById('f'),err=document.getElementById('err'),go=document.getElementById('go');
-f.addEventListener('change',function(e){var n=e.target.name;if(n==='stuck'||n==='topic'||n==='best'||n==='rt'){var o=f.querySelector('[data-oth="'+n+'"]'),on=!!f.querySelector('input[name="'+n+'"][value="其他"]:checked');o.hidden=!on;if(on)o.focus()}});
+var NORT=['聽完 Panel 2，沒參加圓桌','聽完 Panel 1 就離開','Panel 開始前就離開'];   /* 12/18 Vincent：有人聽完 Panel 或沒參加圓桌就走，第 4 題自動帶「沒有參加圓桌」，好算流失率 */
+f.addEventListener('change',function(e){var n=e.target.name;if(n==='left'){var no=NORT.indexOf(e.target.value)>=0,x=f.querySelector('input[name="rt"][value="這次沒有參加圓桌"]');if(no&&x){x.checked=true;f.querySelector('[data-oth="rt"]').hidden=true}}if(n==='stuck'||n==='topic'||n==='best'||n==='rt'){var o=f.querySelector('[data-oth="'+n+'"]'),on=!!f.querySelector('input[name="'+n+'"][value="其他"]:checked');o.hidden=!on;if(on)o.focus()}});
 function vals(n){return [].map.call(f.querySelectorAll('input[name="'+n+'"]:checked'),function(x){return x.value})}
 function fail(zh,en,el){err.textContent=L==='en'?en:zh;err.hidden=false;if(el){el.scrollIntoView({behavior:'smooth',block:'center'});try{el.focus({preventScroll:true})}catch(e){}}}
 try{var sv=JSON.parse(ls('qs_me')||'null');if(sv)['name','email','company','title'].forEach(function(k){if(sv[k])f.elements[k].value=sv[k]})}catch(e){}
@@ -128,9 +138,9 @@ f.addEventListener('submit',function(ev){ev.preventDefault();err.hidden=true;
  for(var k of ['name','email','company','title'])if(!b[k])return fail('請填姓名、Email、公司、職稱。','Please fill in name, email, company and title.',f.elements[k]);
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email))return fail('Email 格式看起來不對。','That email does not look right.',f.elements.email);
  var oth=function(n,v){return v.indexOf('其他')>=0?f.querySelector('[data-oth="'+n+'"]').value.trim():''};
- b.rate=vals('rate')[0]||'';b.best=vals('best')[0]||'';b.rt=vals('rt')[0]||'';b.stuck=vals('stuck');b.topic=vals('topic');b.innopad=vals('innopad')[0]||'';
- var miss=[['rate',b.rate],['best',b.best],['rt',b.rt],['stuck',b.stuck.length],['topic',b.topic.length],['innopad',b.innopad]].filter(function(x){return !x[1]})[0];
- if(miss)return fail('第 1 到 6 題請都選一下。','Please answer questions 1 to 6.',f.querySelector('[data-q="'+miss[0]+'"]'));
+ b.rate=vals('rate')[0]||'';b.best=vals('best')[0]||'';b.rt=vals('rt')[0]||'';b.stuck=vals('stuck');b.topic=vals('topic');b.innopad=vals('innopad')[0]||'';b.left=vals('left')[0]||'';b.back=vals('back')[0]||'';b.nps=vals('nps')[0]||'';b.times=vals('times')[0]||'';
+ var miss=[['left',b.left],['rate',b.rate],['best',b.best],['rt',b.rt],['stuck',b.stuck.length],['topic',b.topic.length],['innopad',b.innopad],['back',b.back],['nps',b.nps],['times',b.times]].sort(function(a,c){var o=['left','rate','best','rt','back','nps','times','stuck','topic','innopad'];return o.indexOf(a[0])-o.indexOf(c[0])}).filter(function(x){return !x[1]})[0];
+ if(miss)return fail('第 1 到 10 題請都選一下。','Please answer questions 1 to 10.',f.querySelector('[data-q="'+miss[0]+'"]'));
  b.stuck_o=oth('stuck',b.stuck);b.topic_o=oth('topic',b.topic);b.best_o=oth('best',[b.best]);b.rt_o=oth('rt',[b.rt]);
  for(var ok of [['best',b.best_o,b.best],['rt',b.rt_o,b.rt]])if(ok[2]==='其他'&&!ok[1])return fail('選了「其他」，請寫一下。','You picked Other. Please tell us more.',f.querySelector('[data-oth="'+ok[0]+'"]'));
  if(b.stuck.indexOf('其他')>=0&&!b.stuck_o)return fail('選了「其他」，請寫一下是哪一塊。','You picked Other. Please tell us what it is.',f.querySelector('[data-oth="stuck"]'));
