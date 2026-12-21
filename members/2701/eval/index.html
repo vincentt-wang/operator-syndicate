@@ -208,7 +208,7 @@ img.el{background:#fff;border:1px solid var(--line);padding:3px}
 <div id="body"></div>
 <footer><span  data-zh="一春成員限定，請勿外傳" data-en="For EvoScale members only. Please do not forward.">一春成員限定，請勿外傳</span></footer>
 </div>
-<script id="sealed" type="application/octet-stream">cYNbCEGuyZw4JRCkeicHv07uweICshPvLuHt5AFlL67ok5kqS5PSHiFJgJOSI1PIKmbbNsfpsF0G4zyug9t128ezpxwbFe6hnt29+pBuPvonSknUhcolA3YDpIaxCUsNSkn6iWNA+AhxmB0jlb8wBSljKI8Po05c/k/XVwPkdz6oP3Wm30FQ5/4koA12EoOMsE+Us1ywZAW1Gsf9Yvxb1Z9bRlU26teCBuzG6M2uNeHPOswcReF0WGqR4DBMIkWzuHCMkIBVDQPRb0cmAWbf3HJ7KrESbSpAkQ3JKtAlvl48PblzQFpp6Dt4tWJu/6M9ORGETxi4q2gxgHOzvvyHegCf0RUVasBxVyog4zkSk7ukhKYfq0g0OLzemZ/IsdjdLTApMH0W5cQx99xwGpbZFGAvpIgHF5BaSHz2ct8nM/opcxseL90zmvTTn1xQQMpuNYq2tNRubbNuRd4/xlb/o1pEdD09aS1mT98Xs6SPs6zgUg0GyM5LNsEXPbkmJ288A5GVAqByY0TUPuSfVKVj2MTNS0oBQ3NTdhZ/kbkauliJqebME/7E83Mv7Jw+hUR2OA+bHk9+RkbHoi9NAId14BYK</script>
+<script id="sealed" type="application/octet-stream">wopI1Q18z4uRkhs+AaBrpPbaY/cWrY5uChkpB2CWzXNcbsN7c+fIwkfUTsOV23KM47xwZ4+e4RU+TV/o3C6IU+3XRf069y/KQjB5cBJ2WMQu5eJ0Wfqu/h2g8jYzRw/UTgp9UvJt9j/q9cEONcX8pz08euJ7z31+HhiScrfRem2u6mL8+sfd38/VYH2kM0ZVNrSAWXf/RIWnoc/+z2Y1/X3NvvAajg8LXzMFjm0mRFL3v+C5GQolwUVlRf2Tyhphrbc+WPL5ASq+Q2cydpqfnIJT9fp3XStGJTbmFvGw5qp1hjvGdeLsKsyZ4f00Y6ttAGz7it8tBWWtOmy6TBHiqTBc7uHh0L8JicFj58aREp+76989ZYz9jyC2FsNtnfnd84x1la2D7/lWvNMI5kJih0jSQ3FG0OW3ChkoDRTz66xn88eQuqnjlLMg4sKtz3ck9IOpJhwb9jeP3Z1ORQC7qX0ycIfVo8t4d28Y3G98SqxYEne3lrNh+Y4hTxXIxtgepbbExzV24aaFdmI5IMENd65XvE/21J8MNYVRbFB7lUNLpaprR715DhdPDJQXIm+ayq6uAVDhRB/q9XZr2ziDdCJr</script>
 <script id="evd" type="application/json">{"html": "<section class=\"card\" id=\"evw\"><h2><span  data-zh=\"會後評估表\" data-en=\"Post-session evaluation\">會後評估表<\/span><\/h2><p><span  data-zh=\"這一場的隊伍確定後會放上評估題目。\" data-en=\"Questions go up once the teams are confirmed.\">這一場的隊伍確定後會放上評估題目。<\/span><\/p><\/section>", "id": "dr_0128", "date": "2027-01-28", "has": false}</script>
 <script>
 window.ESA=function(o){
@@ -426,7 +426,7 @@ function start(d,auth,inapp,id){
     else if(k==='help'){[].forEach.call(q.querySelectorAll('.pl'),function(b){b.setAttribute('aria-pressed',(x||[]).indexOf(b.getAttribute('data-v'))>=0?'true':'false')});var ho=q.querySelector('.hpo textarea');if(ho)ho.value=v.help_o||''}
     else if(k==='help'){[].forEach.call(q.querySelectorAll('.pl'),function(b){b.setAttribute('aria-pressed',(x||[]).indexOf(b.getAttribute('data-v'))>=0?'true':'false')})}
     else{[].forEach.call(q.querySelectorAll('[data-v]'),function(b){b.setAttribute('aria-pressed',x&&b.getAttribute('data-v')===String(x)?'true':'false')})}})});
-  document.getElementById('enote').value=rec.note||'';var et=document.getElementById('etalk');if(et)et.value=rec.talk||'';
+  document.getElementById('enote').value=rec.note||'';var et=document.getElementById('etalk');if(et)et.value=rec.talk||'';(rec.talk||'').split('\n').forEach(function(ln){var m=/^【(.+?)】(\d) 分|^【(.+?)】(沒聽到)/.exec(ln);var n=m?(m[1]||m[3]):'';if(!n)return;var c=f.querySelector('.tkq[data-n="'+n+'"]');if(!c)return;var v=m[2]||'不評',b=c.querySelector('.sb[data-v="'+v+'"]');if(b)b.setAttribute('aria-pressed','true');var i=ln.indexOf('｜');if(i>0)c.querySelector('textarea').value=ln.slice(i+1)});
   var rq=f.querySelector('.q[data-f="rate"]');if(rq)[].forEach.call(rq.querySelectorAll('[data-v]'),function(b){b.setAttribute('aria-pressed',rec.rate&&b.getAttribute('data-v')===String(rec.rate)?'true':'false')});
   var fq=f.querySelector('.q[data-f="fmt"]'),fv=rec.fmt||{};if(fq){[].forEach.call(fq.querySelectorAll('[data-v]'),function(b){b.setAttribute('aria-pressed',fv.v&&b.getAttribute('data-v')===fv.v?'true':'false')});fq.querySelector('textarea').value=fv.o||''}
   mark();if(saved)go.innerHTML=T('更新評估表','Update evaluation')}
@@ -452,7 +452,7 @@ function start(d,auth,inapp,id){
   if(r.status===401){A.expired();return null}if(r.status===403){A.blocked();return null}
   return r.json().then(function(j){return j&&j.ok?j.rec:null},function(){return null})}).then(function(rec){if(rec){set(rec);prev(rec)}else fromDraft()},fromDraft);
  else fromDraft();
- function talkVal(){var et=document.getElementById('etalk');return et?et.value.trim().slice(0,500):''}
+ function talkVal(){var tq=[].slice.call(f.querySelectorAll('.tkq'));if(tq.length)return tq.map(function(c){var b=c.querySelector('.sb[aria-pressed="true"]'),v=b?b.getAttribute('data-v'):'',t=c.querySelector('textarea').value.trim().slice(0,200);return (v||t)?'【'+c.getAttribute('data-n')+'】'+(v?(v==='不評'?'沒聽到':v+' 分'):'未評分')+(t?'｜'+t:''):''}).filter(Boolean).join('\n').slice(0,500);var et=document.getElementById('etalk');return et?et.value.trim().slice(0,500):''}   /* 12/21：多位講者各自分數加回饋，合成一段存進 talk */
  function fail(zh,en){err.innerHTML=T(zh,en);err.hidden=false}
  var lastDone=null;
  function showDone(upd,v){lastDone=[upd,v];document.getElementById('edt').innerHTML=upd?T('評估表已更新，謝謝','Evaluation updated. Thank you'):T('收到了，謝謝','Got it. Thank you');
@@ -464,7 +464,7 @@ function start(d,auth,inapp,id){
  function txt(teams,note,fm){
   var out=[];d.teams.forEach(function(t){var v=teams[t.key]||{};
    out.push('【'+t.zh+'】\nPMF：'+(v.pmf||'-')+'\nScale：'+(v.scale||'-')+'\n整體評價：'+(v.overall||'-')+'\n能幫上什麼：'+((v.help||[]).join('、')||'-')+(v.help_o?'（'+v.help_o+'）':'')+'\n關鍵洞察：'+(v.insight||'-'))});
-  var tv=talkVal();if(document.getElementById('etalk'))out.push('【分享回饋】\n'+(tv||'-'));
+  var tv=talkVal();if(document.getElementById('etalk')||f.querySelector('.tkq'))out.push('【講者回饋】\n'+(tv||'-'));
   if(fm)out.push('【場次形式】\n'+(fm.v||'-')+(fm.o?'：'+fm.o:''));
   var rv=rateVal();out.push('【整場意見】\n'+(rv?'整體體驗 '+rv+' 分\n':'')+(note||'-'));return out.join('\n\n')}
  function mail(name,email,teams,note,ct,fm){
